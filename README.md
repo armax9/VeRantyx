@@ -4,6 +4,12 @@ Play Valve's Linux ARM64 version of Half-Life: Alyx on an Apple Silicon Mac with
 
 This is a MoltenVR adaptation of [VeRantyx](https://github.com/Ag3497120/VeRantyx), built on Klepton and MoltenVK. Version 0.3.2 includes this fork's tested pipeline preparation, input and frame-timing updates on top of the native upstream runtime through `421b682`.
 
+## Easy setup: Alyx Native app
+
+Download **Alyx-Native-1.0.0.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.0), extract it and open **Alyx Native.app**. The English setup wizard downloads the required files through your own macOS Steam account, installs the native runtime and Linux libraries, and prepares shaders. Select your Alyx folder, follow the steps and click **Play**. CrossOver and NotProton are not required.
+
+Requires Apple Silicon, macOS 14.2+, MoltenVR and ownership of Alyx in Steam. The app remembers fidelity, game language and launch options; resolution follows MoltenVR. [Setup and source](AlyxNativeLauncher/README.md). The app is locally signed rather than Apple-notarized. This first launcher release has been validated on the maintainer's Mac; other Macs and fresh Steam account downloads still need testing.
+
 ## Download and install
 
 Download and extract the latest **macOS ARM64 runtime ZIP** from [Releases](https://github.com/armax9/VeRantyx/releases). Then run:
