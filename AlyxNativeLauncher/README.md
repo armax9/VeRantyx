@@ -13,7 +13,7 @@ CrossOver, NotProton, Xcode and a separately installed Python are not required.
 
 ## Download
 
-Download **Alyx Native-1.0.0.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.0). Extract the archive and open the app.
+Download **Alyx-Native-1.0.0.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.0). Extract the archive and open the app.
 
 ## Setup
 

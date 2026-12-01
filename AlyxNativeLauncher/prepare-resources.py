@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib, shutil, ssl, subprocess, tempfile, urllib.request
 
 ROOT = Path(__file__).resolve().parent
-URL = 'https://github.com/armax9/VeRantyx/releases/download/alyx-native-launcher-v1.0.0/Alyx%20Native-1.0.0.zip'
+URL = 'https://github.com/armax9/VeRantyx/releases/download/alyx-native-launcher-v1.0.0/Alyx-Native-1.0.0.zip'
 SHA256 = 'fb1fb93929bf5a678ba96fb537275b77ecafc8b213cf98c71649e16b60092f32'
 resources = ROOT / 'Resources'
 if not (resources / 'package/runtime/python/bin/python3').is_file():
