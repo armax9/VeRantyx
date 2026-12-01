@@ -1,0 +1,27 @@
+name: Native save migration
+on:
+  push:
+    branches: [native-moltenvr]
+    paths:
+      - 'AlyxNativeLauncher/**'
+      - 'MoltenVRBridge/**'
+      - '.github/workflows/native-save-tests.yml'
+  pull_request:
+    paths:
+      - 'AlyxNativeLauncher/**'
+      - 'MoltenVRBridge/**'
+      - '.github/workflows/native-save-tests.yml'
+permissions:
+  contents: read
+jobs:
+  saves:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s AlyxNativeLauncher/tests -v
+      - run: python3 -m py_compile MoltenVRBridge/install.py MoltenVRBridge/normalize_save_names.py
+      - run: bash -n MoltenVRBridge/start.command
+      - run: bash -n AlyxNativeLauncher/start.command

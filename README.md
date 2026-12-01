@@ -6,9 +6,15 @@ This is a MoltenVR adaptation of [VeRantyx](https://github.com/Ag3497120/VeRanty
 
 ## Easy setup: Alyx Native app
 
-Download **Alyx-Native-1.0.0.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.0), extract it and open **Alyx Native.app**. The English setup wizard downloads the required files through your own macOS Steam account, installs the native runtime and Linux libraries, and prepares shaders. Select your Alyx folder, follow the steps and click **Play**. CrossOver and NotProton are not required.
+Download **Alyx-Native-1.0.1.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.1), extract it and open **Alyx Native.app**. The English setup wizard downloads the required files through your own macOS Steam account, installs the native runtime and Linux libraries, and prepares shaders. Select your Alyx folder, follow the steps and click **Play**. CrossOver and NotProton are not required.
 
 Requires Apple Silicon, macOS 14.2+, MoltenVR and ownership of Alyx in Steam. The app remembers fidelity, game language and launch options; resolution follows MoltenVR. [Setup and source](AlyxNativeLauncher/README.md). The app is locally signed rather than Apple-notarized. This first launcher release has been validated on the maintainer's Mac; other Macs and fresh Steam account downloads still need testing.
+
+## Shared saves and Steam Cloud
+
+Native and Windows Alyx share the ordinary `game/hlvr/save` folder. Existing native saves are migrated automatically, including Windows slot names; separate conflicting folders are preserved under `verantyx-save-backups`. The launcher also connects macOS Steam’s Cloud save location to the same files, including installations on external drives. Keep Steam Cloud enabled, exit the game normally, and let Steam finish syncing before continuing on another computer.
+
+Updating from 1.0.0 only requires opening the new app and pressing **Play**. The save helper updates automatically; reinstalling the engine or rebuilding the shader cache is unnecessary.
 
 ## Download and install
 

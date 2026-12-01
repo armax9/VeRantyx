@@ -167,7 +167,7 @@ export VERANTYX_OUTPUT_EYE_HEIGHT="$runtime_height"
 echo "MoltenVR resolution: ${runtime_width}x${runtime_height} per eye"
 # Do not make the guest wait for an unavailable optional stage renderer.
 if [[ ! -s "$VERANTYX_LOADING_CAPABILITY_FILE" ]]; then unset VERANTYX_NATIVE_STAGE_FILE; fi
-"$base/python/bin/python3" "$base/normalize_save_names.py" "$game/game/hlvr/save"
+"$base/python/bin/python3" "$base/normalize_save_names.py" --game-root "$install" --runtime-root "$base"
 cd "$game"
 "$base/alyx_host" --libdir "$base/guest-lib" --game "$game" -- -vr -steam -novid -net_no_parallel_build -noasserts -nopassiveasserts -vulkan -nowindow +g_ragdoll_maxcount 8 "$@" > >( "$base/python/bin/python3" "$test/filter_log.py" "$test/prewarm.log" ) 2>&1 &
 game_pid=$!

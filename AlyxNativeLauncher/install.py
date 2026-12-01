@@ -16,7 +16,8 @@ def link_entries(source, target, skip=()):
     if not source.is_dir():
         return
     for item in source.iterdir():
-        if item.name not in skip and not item.name.startswith('.'):
+        excluded = item.name in skip or ('save' in skip and item.name.lower() == 'save')
+        if not excluded and not item.name.startswith('.'):
             (target/item.name).symlink_to(item.resolve(), target_is_directory=item.is_dir())
 
 def main():
@@ -48,6 +49,9 @@ def main():
     deb_lib = debian/'usr/lib/aarch64-linux-gnu'
     if not deb_lib.is_dir():
         p.error('Debian root must contain usr/lib/aarch64-linux-gnu')
+    from normalize_save_names import prepare_saves, native_steam_root
+    if dest.exists():
+        prepare_saves(game, dest, native_steam_root())
     stage = Path(tempfile.mkdtemp(prefix='.alyx-native-install-', dir=game))
     try:
         shutil.copytree(package/'runtime', stage, dirs_exist_ok=True)
@@ -81,7 +85,7 @@ def main():
         root = stage/'native-game'; (root/'game').mkdir(parents=True)
         link_entries(game/'game', root/'game', ('bin', 'hlvr'))
         link_entries(game/'game/bin', root/'game/bin', ('linuxsteamrtarm64',))
-        link_entries(game/'game/hlvr', root/'game/hlvr', ('bin', 'cfg', 'shadercache', 'gameinfo.gi', 'vr_fidelity_levels_override.csv'))
+        link_entries(game/'game/hlvr', root/'game/hlvr', ('bin', 'cfg', 'save', 'shadercache', 'gameinfo.gi', 'vr_fidelity_levels_override.csv'))
         link_entries(game/'game/hlvr/bin', root/'game/hlvr/bin', ('linuxsteamrtarm64',))
         for rel in ('game/bin/linuxsteamrtarm64', 'game/hlvr/bin/linuxsteamrtarm64'):
             (root/rel).symlink_to(depot/rel, target_is_directory=True)
@@ -99,7 +103,7 @@ def main():
         prepare(game,root)
         shutil.copy2(package/'normalize_save_names.py',stage/'normalize_save_names.py')
         if dest.exists():
-            for rel in ('native-vr-settings.txt', 'pipeline-cache', 'pipeline-cache-v2', 'native-game/game/hlvr/cfg', 'native-game/game/hlvr/shadercache', 'native-game/game/hlvr/save', 'preparation/cache'):
+            for rel in ('native-vr-settings.txt', 'pipeline-cache', 'pipeline-cache-v2', 'native-game/game/hlvr/cfg', 'native-game/game/hlvr/shadercache', 'preparation/cache'):
                 old, new = dest/rel, stage/rel
                 if old.exists() and new.exists() and old.resolve()==new.resolve():
                     continue
@@ -107,6 +111,7 @@ def main():
                     shutil.copytree(old, new, dirs_exist_ok=True)
                 elif old.is_file():
                     shutil.copy2(old, new)
+        prepare_saves(game, stage, native_steam_root())
         # Build shader code only from the user's own verified game files.
         cache_installer=stage/'preparation/install_cache.py'
         subprocess.run([sys.executable,str(cache_installer),str(stage)],check=True)

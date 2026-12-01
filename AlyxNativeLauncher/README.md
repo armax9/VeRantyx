@@ -13,7 +13,7 @@ CrossOver, NotProton, Xcode and a separately installed Python are not required.
 
 ## Download
 
-Download **Alyx-Native-1.0.0.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.0). Extract the archive and open the app.
+Download **Alyx-Native-1.0.1.zip** from the [launcher release](https://github.com/armax9/VeRantyx/releases/tag/alyx-native-launcher-v1.0.1). Extract the archive and open the app.
 
 ## Setup
 
@@ -28,9 +28,15 @@ The runtime stays in your chosen Alyx folder. The app remembers your selections.
 
 Steam handles authentication and ownership. The app does not collect Steam passwords or redistribute Alyx files. Downloads require access to Steam and Debian mirrors. The bundled build pins tested game manifests; access depends on your Steam account.
 
+## Shared saves and Steam Cloud
+
+Native and Windows Alyx share the ordinary `game/hlvr/save` folder. Existing native saves are migrated automatically, including Windows slot names; separate conflicting folders are preserved under `verantyx-save-backups`. The launcher also connects macOS Steam’s Cloud save location to the same files, including installations on external drives. Keep Steam Cloud enabled, exit the game normally, and let Steam finish syncing before continuing on another computer.
+
+Updating from 1.0.0 only requires opening the new app and pressing **Play**. The save helper updates automatically; reinstalling the engine or rebuilding the shader cache is unnecessary.
+
 ## Build and provenance
 
-Run `bash build.sh` on an Apple Silicon Mac with Apple's command line tools. The first build fetches the checksum-verified runtime resources from this launcher release; subsequent builds reuse them. Launcher, setup and installation sources are in this folder. To rebuild the native game host itself, use the pinned VeRantyx revision and its native runtime build instructions. The output is `dist/Alyx Native.app`. The build signs the bundled native code locally. This distribution is not Apple-notarized; macOS may require **Open Anyway** in Privacy & Security after a download.
+Run `bash build.sh` on an Apple Silicon Mac with Apple's command line tools. The output is `dist/Alyx Native.app`. The build signs the bundled native code locally. This distribution is not Apple-notarized; macOS may require **Open Anyway** in Privacy & Security after a download.
 
 Runtime baseline: VeRantyx commit `fb261bc80693ee10912398cb42758c2351c2c1a1`, including the upstreamed native input, fog/shadow, cache, menu and MoltenVR integration work. The setup adds standalone Python, automatic Debian library installation, native Steam depot downloads and a graphical launcher. Third-party notices and licenses are included in the app resources. VeRantyx runtime source is available from the linked project at the pinned revision; launcher sources are included alongside this README.
 

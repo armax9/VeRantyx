@@ -16,8 +16,8 @@ info={
  'CFBundleName':'Alyx Native',
  'CFBundleDisplayName':'Alyx Native',
  'CFBundleIdentifier':'com.armax.alyx-native-launcher',
- 'CFBundleVersion':'1',
- 'CFBundleShortVersionString':'1.0.0',
+ 'CFBundleVersion':'2',
+ 'CFBundleShortVersionString':'1.0.1',
  'CFBundlePackageType':'APPL',
  'CFBundleExecutable':'AlyxNative',
  'CFBundleIconFile':'AppIcon',
@@ -26,6 +26,11 @@ info={
  'NSRequiresAquaSystemAppearance':False,
 }
 (app/'Contents/Info.plist').write_bytes(plistlib.dumps(info))
+import shutil
+for path in list((app/'Contents/Resources').rglob('__pycache__')):
+    shutil.rmtree(path)
+for path in (app/'Contents/Resources').rglob('.DS_Store'):
+    path.unlink()
 PY
 # Sign nested native code before the outer bundle.
 find "$app/Contents/Resources/package/runtime" -type f -print0 | while IFS= read -r -d '' item; do
@@ -36,7 +41,11 @@ done
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
 mkdir -p "$project/dist"
-ditto -c -k --norsrc --noextattr --keepParent "$app" "$project/dist/Alyx Native-1.0.0.zip"
+ditto -c -k --norsrc --noextattr --keepParent "$app" "$project/dist/Alyx-Native-1.0.1.zip"
 rm -rf "$project/dist/Alyx Native.app"
 ditto --norsrc --noextattr "$app" "$project/dist/Alyx Native.app"
+# Finder may restore its folder metadata when replacing an app at the same path.
+xattr -drs com.apple.FinderInfo "$project/dist/Alyx Native.app" 2>/dev/null || true
+xattr -drs com.apple.ResourceFork "$project/dist/Alyx Native.app" 2>/dev/null || true
+codesign --verify --deep --strict "$project/dist/Alyx Native.app"
 printf '%s\n' "$project/dist/Alyx Native.app"

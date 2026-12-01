@@ -276,14 +276,30 @@ def run_child(arguments, capture_progress=False):
         CHILD = None
 
 
+def refresh_save_support(game):
+    """Update the migration helper in existing runtimes without reinstalling."""
+    runtime = Path(game) / "verantyx"
+    if not (runtime / "moltenvr-install.json").is_file():
+        raise RuntimeError("Install the native runtime first.")
+    helper = runtime / "normalize_save_names.py"
+    temporary = helper.with_suffix(".py.new")
+    try:
+        shutil.copy2(PACKAGE / "normalize_save_names.py", temporary)
+        temporary.replace(helper)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def install():
     config = settings()
     game, depot = Path(config["game"]).expanduser(), Path(config["depot"]).expanduser()
     if not valid_game(game) or not valid_depot(depot):
         raise RuntimeError("Download or select the game and Linux ARM64 files first.")
     marker = game / "verantyx/launcher-version.txt"
-    if marker.is_file() and marker.read_text().strip() == "1.0.0" and (game / "verantyx/python/bin/python3").is_file():
-        status("This native runtime is already installed.", 1)
+    if marker.is_file() and marker.read_text().strip() in ("1.0.0", "1.0.1") and (game / "verantyx/python/bin/python3").is_file():
+        refresh_save_support(game)
+        marker.write_text("1.0.1\n")
+        status("Native runtime is ready. Save sharing has been updated.", 1)
         return
     libraries = debian(game)
     status("Installing the native runtime, menu fixes and shader preparation.")
@@ -291,7 +307,7 @@ def install():
     installed = game / "verantyx"
     if not (installed / "python/bin/python3").is_file():
         raise RuntimeError("The standalone Python runtime was not installed.")
-    (installed / "launcher-version.txt").write_text("1.0.0\n")
+    (installed / "launcher-version.txt").write_text("1.0.1\n")
     status("Installation complete. You can now prepare shaders or play.", 1)
 
 
@@ -304,6 +320,7 @@ def play():
         raise RuntimeError("Install the native runtime first.")
     if not (game / "verantyx/python/bin/python3").is_file():
         raise RuntimeError("Click Install Runtime once to upgrade this installation for the standalone launcher.")
+    refresh_save_support(game)
     if subprocess.run(["/usr/bin/pgrep", "-x", "steam_osx"], stdout=subprocess.DEVNULL).returncode:
         raise RuntimeError("Open Steam for macOS and sign in before playing.")
     if not (Path.home() / "Library/Application Support/MoltenVR/bin/libmoltenvr_openxr.dylib").is_file():
